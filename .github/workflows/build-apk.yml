@@ -15,6 +15,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Unzip TapCam project
+        run: |
+          if [ -f "TapCam-Android-v2.0.zip" ]; then
+            unzip -o TapCam-Android-v2.0.zip
+          fi
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
